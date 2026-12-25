@@ -186,8 +186,8 @@ a{color:inherit}
   function counted(f) {
     var m = /^([a-z0-9-]+)\.github\.io\/([\w.-]+)\/$/i.exec('https://midooentr.github.io/raghif/'.replace('https://', '')); if (!m || !f.sha256) return;
     fetch('https://api.github.com/repos/' + m[1] + '/' + m[2] + '/releases/tags/v' + f.name).then(function (r) { return r.ok ? r.json() : null; }).then(function (r) {
-      var a = r && (r.assets || []).filter(function (x) { return x.name === 'raghif.apk' && x.state === 'uploaded' && x.digest === 'sha256:' + f.sha256; })[0];
-      if (a) $('get').href = 'https://github.com/' + m[1] + '/' + m[2] + '/releases/download/v' + f.name + '/raghif.apk';
+      var a = r && (r.assets || []).filter(function (x) { return /^[\w.-]+\.apk$/.test(x.name) && x.state === 'uploaded' && x.digest === 'sha256:' + f.sha256; })[0];
+      if (a) $('get').href = 'https://github.com/' + m[1] + '/' + m[2] + '/releases/download/v' + f.name + '/' + a.name;
     }).catch(function () {});
   }
 })();
