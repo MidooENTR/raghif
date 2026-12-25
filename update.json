@@ -1,13 +1,23 @@
 {
-  "version": 6,
-  "name": "0.6",
+  "version": 7,
+  "name": "0.7",
   "new": {
     "en": [
-      "Send feedback: in Settings, tell the maker about a problem, an idea or a wrong count"
+      "Protein, carbs and fat show under every food, and you can change them before you log",
+      "From the package: photograph the table or type its numbers, and Raghif remembers the product",
+      "On Android, an automatic copy of your diary in your own Google account",
+      "Snacks have their own row, and the Log button is always in view",
+      "Choose your protein goal: by your weight, or your own number",
+      "Fixed: retyping the calories set protein to zero. The average now waits until your day is over"
     ],
     "ar": [
-      "«ابعت رأيك»: من الإعدادات، قول عن مشكلة أو فكرة أو حسبة غلط"
+      "البروتين والكارب والدهون ظاهرين تحت كل أكلة، وتقدر تعدّلهم قبل ما تسجل",
+      "«من على العلبة»: صوّر جدول المنتج أو اكتب أرقامه، ورغيف يفتكره للمرات الجاية",
+      "على الأندرويد: نسخة تلقائية من يومياتك في حساب جوجل بتاعك",
+      "السناكس بقى ليها صف لوحدها، وزرار «سجّل» دايمًا قدامك",
+      "اختار هدف البروتين بنفسك: على وزنك أو رقم من عندك",
+      "اتصلح: كتابة السعرات من جديد كانت بتصفّر البروتين. والمتوسط بقى يستنى يومك يخلص"
     ]
   },
-  "sha256": "8b496d57df8947ff5c17e0479cc3773b564666ff7afb7aab6083c65b23321999"
+  "sha256": "b108518a8f29d771c3650c17eaedec4c2437b0fcb6a558948aeab608b2258d4d"
 }

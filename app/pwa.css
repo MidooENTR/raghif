@@ -1,5 +1,6 @@
 .top{padding-top:env(safe-area-inset-top,0px)}
 body dialog{padding-bottom:env(safe-area-inset-bottom,0px)}
+.foot::after{content:"";position:absolute;inset:100% 0 auto;height:env(safe-area-inset-bottom,0px);background:var(--bg)}
 button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%}
 .gated{overflow:hidden}

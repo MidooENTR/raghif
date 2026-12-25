@@ -18,6 +18,16 @@
     return out.buffer;
   }
 
+  /* ---------- the diary's second copy: Safari writes localStorage to the disk a moment later, this one at once ---------- */
+  let db = null, waiting = '', writing = false;
+  const opened = () => db ||= new Promise((ok, no) => { const r = indexedDB.open('raghif', 1); r.onupgradeneeded = () => r.result.createObjectStore('diary'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  async function flush() {
+    if (writing) return; writing = true;
+    try { while (waiting) { const t = waiting, d = await opened(); waiting = ''; await new Promise((ok, no) => { const x = d.transaction('diary', 'readwrite', { durability: 'strict' }); x.objectStore('diary').put(t, 'now'); x.oncomplete = ok; x.onabort = () => no(x.error); }); } } catch { db = null; } // localStorage still has it
+    writing = false;
+  }
+  const kept = async () => { const d = await opened(); return new Promise((ok, no) => { const r = d.transaction('diary').objectStore('diary').get('now'); r.onsuccess = () => ok(r.result || ''); r.onerror = () => no(r.error); }); };
+
   /* ---------- a message to everyone, from the same small file the Android app reads ---------- */
   const news = () => { try { return JSON.parse(get('raghif.news') || '{}'); } catch { return {}; } };
 
@@ -26,6 +36,7 @@
     hasKey: () => !!get('raghif.key'), setKey: k => set('raghif.key', String(k).trim()),
     takeAct: () => '', sharedText: () => '', inbox: () => '[]', inboxDone() {},
     locale: () => navigator.language || 'en',
+    diarySave: t => { waiting = t; flush(); }, diaryRead: () => Promise.race([kept(), new Promise(ok => setTimeout(ok, 1500, ''))]),
     openUrl: u => { if (/^https:/.test(u)) window.open(u, '_blank', 'noopener'); },
     async startRec() {
       drop(); const mine = turn;
