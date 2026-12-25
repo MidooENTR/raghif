@@ -743,7 +743,7 @@ async function run(q) {
 function itemRow(i, changed, remove, how) { // one food: name, how many, calories, and under them protein, carbs and fat with a pen
   i.x ||= 1; const was = { k: i.kcal, p: i.p, c: i.c, f: i.f, por: i.portion || '', g: i.g || gramsOf(i.portion) }; // before anything was typed, so emptying a box on the way to a new number loses nothing
   const name = el('input', { type: 'text', value: i.name, dir: 'auto', placeholder: tx('i_name'), 'aria-label': tx('i_name'), on: { input: () => { i.name = name.value; } } }), por = el('small', { dir: 'auto' });
-  const k = el('input', { type: 'text', inputMode: 'numeric', 'aria-label': tx('i_kcal'), on: { input: () => {
+  const k = el('input', { type: 'text', inputMode: 'numeric', placeholder: dg('0'), 'aria-label': tx('i_kcal'), on: { input: () => {
     if (i.lab) { i.lab = null; i.own = 1; if (!box.hidden) { how = 'all'; paintBox(); } } i.kcal = clip(num(k.value), 0, 9999) / i.x; if (!i.own && was.k > 0) for (const m of MAC) i[m] = was[m] * i.kcal / was.k; paint(); box.fill?.(); changed();
   } } }), x = el('b'), vals = MAC.map(() => el('b')), off = el('p', { className: 'off' }), box = el('div', { className: 'lab', hidden: true });
   const line = el('button', { className: 'mk', type: 'button', 'aria-expanded': 'false', on: { click: () => show(box.hidden) } }, ...['protein', 'carbs', 'fat'].map((t, n) => el('span', {}, vals[n], tx(t))), el('u', {}, icon('pen')));
@@ -754,14 +754,15 @@ function itemRow(i, changed, remove, how) { // one food: name, how many, calorie
     line.setAttribute('aria-label', tx('mk_al') + ': ' + (none ? tx('pr_miss') : tx('g_mac', i.p * i.x, i.c * i.x, i.f * i.x)));
     off.hidden = !odd; if (odd) off.replaceChildren(tx('mk_off', e, t) + ' ', el('button', { type: 'button', textContent: tx('mk_use', e), on: { click: () => { i.kcal = i.p * 4 + i.c * 4 + i.f * 9; i.own = 1; again(); } } }));
   };
-  const again = () => { k.value = dg(Math.round(kc(i))); paint(); changed(); }; // the numbers moved somewhere else than in the calories box
+  const box0 = () => { k.value = kc(i) ? dg(Math.round(kc(i))) : ''; }; // an empty box to type in, not a 0 to delete first
+  const again = () => { box0(); paint(); changed(); }; // the numbers moved somewhere else than in the calories box
   const step = d => () => { i.x = clip(i.x + d, .5, 10); again(); box.fill?.(); };
   const show = on => { box.hidden = !on; line.setAttribute('aria-expanded', String(on)); if (on) { how ||= i.lab ? 'lab' : 'all'; paintBox(); } };
   const paintBox = () => { const tab = (t, k) => el('button', { type: 'button', textContent: tx(t), 'aria-pressed': how === k, on: { click: () => { how = k; paintBox(); } } }); box.fill = null; box.replaceChildren(el('div', { className: 'tabs', role: 'group' }, tab('lb_all', 'all'), tab('lb_pack', 'lab')), ...(how === 'lab' ? byLabel() : byHand())); };
   const field = (label, value, fn) => { const n = el('input', { type: 'text', inputMode: 'decimal', autocomplete: 'off', value: value == null || value === '' ? '' : dg(String(value)), on: { input: fn } }); return [n, el('label', {}, label, n)]; };
   function byHand() {
     const f = MAC.map((m, n) => field(tx(['protein', 'carbs', 'fat'][n]), '', () => { i[m] = clip(num(f[n][0].value), 0, 900) / i.x; i.own = 1; i.lab = null; i.nm = 0; paint(); changed(); }));
-    box.fill = () => MAC.forEach((m, n) => { f[n][0].value = lacks(i) ? '' : dg(String(r1(i[m] * i.x))); }); box.fill();
+    box.fill = () => MAC.forEach((m, n) => { f[n][0].value = i.p || i.c || i.f ? dg(String(r1(i[m] * i.x))) : ''; f[n][0].placeholder = dg('0'); }); box.fill();
     return [el('p', { textContent: tx('lb_all_p') }), el('div', { className: 'g3' }, ...f.map(v => v[1]))];
   }
   function byLabel() {
@@ -797,7 +798,7 @@ function itemRow(i, changed, remove, how) { // one food: name, how many, calorie
   const portion = l => { const q = was.g > 0 ? r1(l.g / was.g) : 0, head = was.por.split(PARTS)[0] || '', n = counted(head); return [n ? many(n[0] * q, n[1]) : q === 1 && head && !GRAMS.test(head) && !FATTY.test(head) ? head : '', tx(l.u === 'ml' ? 'po_ml' : 'po_g', String(r1(l.g))), l.oil ? tx('po_oil', String(l.oil)) : ''].filter(Boolean).join(tx('comma')); };
   const row = el('div', { className: 'it' }, name, por, el('div', { className: 'cal' }, el('span', { className: 'st' }, el('button', { type: 'button', textContent: '+', 'aria-label': tx('i_more'), on: { click: step(.5) } }), x, el('button', { type: 'button', textContent: '−', 'aria-label': tx('i_less'), on: { click: step(-.5) } })), k,
     remove ? el('button', { type: 'button', 'aria-label': tx('i_del', i.name), on: { click: remove } }, icon('x')) : el('span')), line, off, box);
-  k.value = dg(Math.round(kc(i))); paint(); if (how) show(true);
+  box0(); paint(); if (how) show(true);
   return row;
 }
 function mealPick(get, set) {
