@@ -1,0 +1,16 @@
+{
+  "version": 5,
+  "name": "0.5",
+  "new": {
+    "en": [
+      "Raghif tells you when a new version is ready",
+      "A new Updates window: what is new, check now, and share the link",
+      "Settings in clear windows, in English and Arabic"
+    ],
+    "ar": [
+      "رغيف بيبلّغك لما تنزل نسخة جديدة",
+      "شاشة «التحديثات»: إيه الجديد، واسأل دلوقتي، وشارك اللينك",
+      "الإعدادات بقت شاشات واضحة، بالعربي والإنجليزي"
+    ]
+  }
+}
