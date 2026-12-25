@@ -1,0 +1,16 @@
+.top{padding-top:env(safe-area-inset-top,0px)}
+body dialog{padding-bottom:env(safe-area-inset-bottom,0px)}
+button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%}
+.gated{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--sea);color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px))}
+.gate .gw{max-width:460px;margin:0 auto}
+.gate img{border-radius:20px;display:block;margin-bottom:16px}
+.gate h1{font:400 34px/1.2 Lalezar,"Readex Pro",sans-serif;margin:0 0 6px}
+.gate p{margin:0 0 14px;color:var(--soft);font-size:17px}
+.gate ol{list-style:none;margin:0 0 16px;padding:0;counter-reset:g}
+.gate li{counter-increment:g;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #ffffff2e}
+.gate li::before{content:counter(g);width:40px;height:40px;border-radius:13px;background:var(--crust);color:var(--onc);display:grid;place-items:center;font-weight:600}
+.gate b{display:block;font-weight:600;font-size:18px;line-height:1.4}.gate span{color:var(--soft);font-size:15px;line-height:1.5}
+.gate .gs{font-size:15px}
+.gate button{background:var(--sea2);color:#fff;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:500}
